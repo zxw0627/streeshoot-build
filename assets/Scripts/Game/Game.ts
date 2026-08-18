@@ -74,27 +74,70 @@ export class Game extends Component {
     private onPlayerDead(): void {
         this.unscheduleAllCallbacks();
         console.log("游戏失败");
+        EventMgr.Instance.dispatch_event("UIEvent_GameOver", { win: false, msg: "游戏失败" });
+        this.showGameOverUI("游戏失败，点击屏幕重新开始");
     }
 
     // 敌人全部生成完成, 所有敌人都被干掉;
     private onPlayerWin(): void { 
         console.log("玩家胜利");
+        EventMgr.Instance.dispatch_event("UIEvent_GameOver", { win: true, msg: "玩家胜利" });
+        this.showGameOverUI("玩家胜利！点击屏幕再玩一局");
     }
 
+    private _gameOverPending: boolean = false;
+    // 显示游戏结束提示，并允许触摸屏幕重新开始
+    private showGameOverUI(msg: string): void {
+        this._gameOverPending = true;
+        // 通过UI事件通知主界面显示提示
+        EventMgr.Instance.dispatch_event("UIEvent_ShowTip", { msg: msg });
+    }
+
+    // 重新开始(从开始界面重新来)
+    public RestartFromStart(): void {
+        this._gameOverPending = false;
+        this.gameStarted = false;
+        this.isEnemyGenEnd = false;
+        this.monestRoot.removeAllChildren();
+        this.EnterStart();
+    }
+
+    // 供UI调用:游戏结束时点击屏幕重启
+    public OnScreenTapAfterGameOver(): void {
+        if (this._gameOverPending) {
+            this.RestartFromStart();
+        }
+    }
+
+    private _resLoaded: boolean = false;
     gameStart(): void {
         this.loadingUI = UIMgr.Instance.show_ui("ResLoading") as Node;
+        this._resLoaded = false;
 
         ResMgr.Instance.preloadResPackage(resPkg, function(now, total) {
             EventMgr.Instance.dispatch_event("loadProgress", now / total);
         }, function() {
+            this._resLoaded = true;
             this.onResLoaded();
         }.bind(this));
+
+        // 加载超时保护:30秒后强制进入游戏(防止卡死在加载页)
+        this.scheduleOnce(function() {
+            if (!this._resLoaded) {
+                console.log("资源加载超时，强制进入游戏");
+                this._resLoaded = true;
+                this.onResLoaded();
+            }
+        }.bind(this), 30);
     }
 
     onResLoaded(): void {
         this.EnterGame();
 
-        this.loadingUI.removeFromParent();
+        if (this.loadingUI) {
+            this.loadingUI.removeFromParent();
+            this.loadingUI = null;
+        }
         ResMgr.Instance.releaseResPackage({UI_prefabs: ["ui_prefabs/ResLoading"]});
     }
 

@@ -15,6 +15,7 @@ export class MainUI_Ctrl extends UICtrl {
     onLoad() {
         super.onLoad();
         systemEvent.on(SystemEvent.EventType.TOUCH_MOVE, this.onTouchMove, this);
+        systemEvent.on(SystemEvent.EventType.TOUCH_START, this.onTouchStart, this);
         
         this.uiCamera = cc.find("Canvas").getComponent(CanvasComponent).camera;
         this.cursor = this.view["cursor"];
@@ -22,6 +23,36 @@ export class MainUI_Ctrl extends UICtrl {
         EventMgr.Instance.add_event_listenner("UIEvent_EnterStart", this, this.configStartUI);
         EventMgr.Instance.add_event_listenner("UIEvent_EnterGame", this, this.configGameUI);
         EventMgr.Instance.add_event_listenner("UIEvent_GenEnmey", this, this.onGenEnmeyUI);
+        EventMgr.Instance.add_event_listenner("UIEvent_GameOver", this, this.onGameOverUI);
+        EventMgr.Instance.add_event_listenner("UIEvent_ShowTip", this, this.onShowTipUI);
+    }
+
+    private _gameOver: boolean = false;
+    private _gameOverMsg: string = "";
+
+    // 触摸开始:游戏结束时点击屏幕重新开始
+    private onTouchStart(e): void {
+        if (this._gameOver) {
+            Game.Instance.OnScreenTapAfterGameOver();
+        }
+    }
+
+    // 游戏结束
+    private onGameOverUI(uname, udata): void {
+        this._gameOver = true;
+        this._gameOverMsg = udata ? udata.msg || "" : "";
+    }
+
+    // 显示提示(游戏结束时显示提示文字)
+    private onShowTipUI(uname, udata): void {
+        var msg = udata ? udata.msg || "" : "";
+        if (this.view["MessageTip"]) {
+            this.view["MessageTip"].active = true;
+            var tips = this.view["MessageTip"].getChildByName("tips");
+            if (tips && tips.getComponent(LabelComponent)) {
+                tips.getComponent(LabelComponent).string = msg;
+            }
+        }
     }
 
     private onGenEnmeyUI(uname, udata): void {
@@ -50,6 +81,7 @@ export class MainUI_Ctrl extends UICtrl {
     }
 
     private configStartUI(): void { 
+        this._gameOver = false;
         this.view["info_root"].active = false;
         this.view["StartTime"].active = false;
         this.view["MessageTip"].active = false;
@@ -61,6 +93,7 @@ export class MainUI_Ctrl extends UICtrl {
     }
 
     private configGameUI(): void {
+        this._gameOver = false;
         this.view["MessageTip"].active = false;
         this.view["Logo"].active = false;
         this.view["Start"].active = false;
@@ -134,6 +167,10 @@ export class MainUI_Ctrl extends UICtrl {
         EventMgr.Instance.remove_event_listenner("UIEvent_EnterStart", this, this.configStartUI);
         EventMgr.Instance.remove_event_listenner("UIEvent_EnterGame", this, this.configGameUI);
         EventMgr.Instance.remove_event_listenner("UIEvent_GenEnmey", this, this.onGenEnmeyUI);
+        EventMgr.Instance.remove_event_listenner("UIEvent_GameOver", this, this.onGameOverUI);
+        EventMgr.Instance.remove_event_listenner("UIEvent_ShowTip", this, this.onShowTipUI);
+        systemEvent.off(SystemEvent.EventType.TOUCH_MOVE, this.onTouchMove, this);
+        systemEvent.off(SystemEvent.EventType.TOUCH_START, this.onTouchStart, this);
     }
     
 
