@@ -1,0 +1,53 @@
+name: Build Web Mobile
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 120
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Download Cocos Creator 3D 1.2.0 (534MB)
+        shell: pwsh
+        run: |
+          Write-Host "Downloading Cocos Creator 3D 1.2.0..."
+          [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
+          Invoke-WebRequest -Uri "https://download.cocos.com/Cocos3D/v1.2.0/CocosCreator3D-v1.2.0-win32-092813.zip" -OutFile "$env:RUNNER_TEMP\cocos.zip" -UseBasicParsing
+          Write-Host "Downloaded. Extracting..."
+          Expand-Archive "$env:RUNNER_TEMP\cocos.zip" -DestinationPath "$env:RUNNER_TEMP\cocos" -Force
+          Get-ChildItem "$env:RUNNER_TEMP\cocos" | Select-Object Name, Length
+
+      - name: Build web-mobile
+        shell: pwsh
+        run: |
+          $creator = Get-ChildItem "$env:RUNNER_TEMP\cocos" -Recurse -Filter "CocosCreator3D.exe" | Select-Object -First 1
+          if (-not $creator) {
+            $creator = Get-ChildItem "$env:RUNNER_TEMP\cocos" -Recurse -Filter "*.exe" | Select-Object -First 1
+          }
+          Write-Host "Creator path: $($creator.FullName)"
+          Write-Host "Project path: $env:GITHUB_WORKSPACE"
+          & $creator.FullName --project $env:GITHUB_WORKSPACE --build "platform=web-mobile" 2>&1 | Out-Host
+          Write-Host "Build finished. Exit code: $LASTEXITCODE"
+
+      - name: List build output
+        shell: pwsh
+        run: |
+          if (Test-Path "$env:GITHUB_WORKSPACE\build") {
+            Get-ChildItem "$env:GITHUB_WORKSPACE\build" -Recurse -File | Select-Object FullName, Length | Format-Table -AutoSize
+          } else {
+            Write-Host "NO BUILD DIRECTORY FOUND"
+            Get-ChildItem "$env:GITHUB_WORKSPACE" -Recurse -Directory | Where-Object { $_.Name -match "build|web" } | Select-Object FullName | Format-Table -AutoSize
+          }
+
+      - name: Upload web-mobile artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: web-mobile
+          path: ${{ github.workspace }}/build/web-mobile/**
+          if-no-files-found: warn

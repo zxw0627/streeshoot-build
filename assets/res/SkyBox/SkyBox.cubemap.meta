@@ -1,0 +1,25 @@
+{
+  "ver": "1.0.2",
+  "importer": "texture-cube",
+  "imported": true,
+  "uuid": "18cd64e8-a4bf-4d1c-8a4a-998494a49d28",
+  "files": [
+    ".json"
+  ],
+  "subMetas": {},
+  "userData": {
+    "wrapModeS": "repeat",
+    "wrapModeT": "repeat",
+    "minfilter": "linear",
+    "magfilter": "linear",
+    "mipfilter": "none",
+    "premultiplyAlpha": false,
+    "anisotropy": 1,
+    "bottom": "dc062f34-1fef-4c7a-87ce-4f384847b606",
+    "left": "82163981-ba3d-45ae-bfd3-edd8908aa2e2",
+    "right": "82163981-ba3d-45ae-bfd3-edd8908aa2e2",
+    "top": "82163981-ba3d-45ae-bfd3-edd8908aa2e2",
+    "front": "82163981-ba3d-45ae-bfd3-edd8908aa2e2",
+    "back": "82163981-ba3d-45ae-bfd3-edd8908aa2e2"
+  }
+}

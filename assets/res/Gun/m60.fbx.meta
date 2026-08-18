@@ -1,0 +1,440 @@
+{
+  "ver": "1.3.24",
+  "importer": "fbx",
+  "imported": true,
+  "uuid": "ec1581a8-3135-4a90-a1ee-804cd66f851d",
+  "files": [],
+  "subMetas": {
+    "acfc4": {
+      "ver": "1.1.0",
+      "importer": "gltf-mesh",
+      "uuid": "ec1581a8-3135-4a90-a1ee-804cd66f851d@acfc4",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {},
+      "userData": {
+        "gltfIndex": 0
+      },
+      "displayName": "",
+      "id": "acfc4",
+      "name": "m60.mesh"
+    },
+    "3fbbf": {
+      "ver": "1.0.14",
+      "importer": "gltf-animation",
+      "uuid": "ec1581a8-3135-4a90-a1ee-804cd66f851d@3fbbf",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {},
+      "userData": {
+        "gltfIndex": 0,
+        "sample": 30,
+        "span": {
+          "from": 0,
+          "to": 0.5
+        },
+        "events": [],
+        "wrapMode": 2
+      },
+      "displayName": "",
+      "id": "3fbbf",
+      "name": "rifle_up.animation"
+    },
+    "630b8": {
+      "ver": "1.0.14",
+      "importer": "gltf-animation",
+      "uuid": "ec1581a8-3135-4a90-a1ee-804cd66f851d@630b8",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {},
+      "userData": {
+        "gltfIndex": 1,
+        "sample": 30,
+        "span": {
+          "from": 0,
+          "to": 0.3333333432674408
+        },
+        "events": [],
+        "wrapMode": 2
+      },
+      "displayName": "",
+      "id": "630b8",
+      "name": "rifle_fire.animation"
+    },
+    "fed32": {
+      "ver": "1.0.14",
+      "importer": "gltf-animation",
+      "uuid": "ec1581a8-3135-4a90-a1ee-804cd66f851d@fed32",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {},
+      "userData": {
+        "gltfIndex": 2,
+        "sample": 30,
+        "span": {
+          "from": 0,
+          "to": 0.3333333432674408
+        },
+        "events": [],
+        "wrapMode": 2
+      },
+      "displayName": "",
+      "id": "fed32",
+      "name": "rifle_down.animation"
+    },
+    "37cba": {
+      "ver": "1.0.14",
+      "importer": "gltf-animation",
+      "uuid": "ec1581a8-3135-4a90-a1ee-804cd66f851d@37cba",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {},
+      "userData": {
+        "gltfIndex": 3,
+        "sample": 30,
+        "span": {
+          "from": 0,
+          "to": 20
+        },
+        "events": [],
+        "wrapMode": 2
+      },
+      "displayName": "",
+      "id": "37cba",
+      "name": "rifle_exhibition.animation"
+    },
+    "0e816": {
+      "ver": "1.0.14",
+      "importer": "gltf-animation",
+      "uuid": "ec1581a8-3135-4a90-a1ee-804cd66f851d@0e816",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {},
+      "userData": {
+        "gltfIndex": 4,
+        "sample": 30,
+        "span": {
+          "from": 0,
+          "to": 0.5
+        },
+        "events": [],
+        "wrapMode": 2
+      },
+      "displayName": "",
+      "id": "0e816",
+      "name": "rifle_toidle.animation"
+    },
+    "45fa5": {
+      "ver": "1.0.14",
+      "importer": "gltf-animation",
+      "uuid": "ec1581a8-3135-4a90-a1ee-804cd66f851d@45fa5",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {},
+      "userData": {
+        "gltfIndex": 5,
+        "sample": 30,
+        "span": {
+          "from": 0,
+          "to": 0.3333333432674408
+        },
+        "events": [],
+        "wrapMode": 2
+      },
+      "displayName": "",
+      "id": "45fa5",
+      "name": "rifle_standby.animation"
+    },
+    "a8da7": {
+      "ver": "1.0.14",
+      "importer": "gltf-animation",
+      "uuid": "ec1581a8-3135-4a90-a1ee-804cd66f851d@a8da7",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {},
+      "userData": {
+        "gltfIndex": 6,
+        "sample": 30,
+        "span": {
+          "from": 0,
+          "to": 0.5
+        },
+        "events": [],
+        "wrapMode": 2
+      },
+      "displayName": "",
+      "id": "a8da7",
+      "name": "rifle_ready.animation"
+    },
+    "1c14b": {
+      "ver": "1.0.14",
+      "importer": "gltf-animation",
+      "uuid": "ec1581a8-3135-4a90-a1ee-804cd66f851d@1c14b",
+      "imported": true,
+      "files": [
+        ".bin",
+        ".json"
+      ],
+      "subMetas": {},
+      "userData": {
+        "gltfIndex": 7,
+        "sample": 30,
+        "span": {
+          "from": 0,
+          "to": 0.3333333432674408
+        },
+        "events": [],
+        "wrapMode": 2
+      },
+      "displayName": "",
+      "id": "1c14b",
+      "name": "rifle_fire_ui.animation"
+    },
+    "438fe": {
+      "ver": "1.0.1",
+      "importer": "gltf-skeleton",
+      "uuid": "ec1581a8-3135-4a90-a1ee-804cd66f851d@438fe",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {},
+      "userData": {
+        "gltfIndex": 0,
+        "jointsLength": 2
+      },
+      "displayName": "",
+      "id": "438fe",
+      "name": "UnnamedSkeleton.skeleton"
+    },
+    "c14e5": {
+      "ver": "1.0.3",
+      "importer": "gltf-embeded-image",
+      "uuid": "ec1581a8-3135-4a90-a1ee-804cd66f851d@c14e5",
+      "imported": true,
+      "files": [
+        ".png",
+        ".json"
+      ],
+      "subMetas": {},
+      "userData": {
+        "gltfIndex": 0
+      },
+      "displayName": "",
+      "id": "c14e5",
+      "name": "tex_gun_01.png.image"
+    },
+    "7550a": {
+      "ver": "1.0.20",
+      "importer": "texture",
+      "uuid": "ec1581a8-3135-4a90-a1ee-804cd66f851d@7550a",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {},
+      "userData": {
+        "wrapModeS": "repeat",
+        "wrapModeT": "repeat",
+        "minfilter": "linear",
+        "magfilter": "linear",
+        "mipfilter": "none",
+        "premultiplyAlpha": false,
+        "anisotropy": 1,
+        "isUuid": true,
+        "imageUuidOrDatabaseUri": "ec1581a8-3135-4a90-a1ee-804cd66f851d@c14e5"
+      },
+      "displayName": "",
+      "id": "7550a",
+      "name": "tex_gun_01.texture"
+    },
+    "0fdac": {
+      "ver": "1.0.14",
+      "importer": "gltf-material",
+      "uuid": "ec1581a8-3135-4a90-a1ee-804cd66f851d@0fdac",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {},
+      "userData": {
+        "gltfIndex": 0
+      },
+      "displayName": "",
+      "id": "0fdac",
+      "name": "tex_gun_01.material"
+    },
+    "4e9b4": {
+      "ver": "1.0.11",
+      "importer": "gltf-scene",
+      "uuid": "ec1581a8-3135-4a90-a1ee-804cd66f851d@4e9b4",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {},
+      "userData": {
+        "gltfIndex": 0
+      },
+      "displayName": "",
+      "id": "4e9b4",
+      "name": "m60.prefab"
+    }
+  },
+  "userData": {
+    "imageMetas": [
+      {
+        "name": "tex_gun_01.png",
+        "uri": "ec1581a8-3135-4a90-a1ee-804cd66f851d@c14e5"
+      }
+    ],
+    "animationImportSettings": [
+      {
+        "name": "rifle_up",
+        "duration": 0.5,
+        "fps": 30,
+        "splits": [
+          {
+            "name": "rifle_up",
+            "from": 0,
+            "to": 0.5,
+            "wrapMode": 2
+          }
+        ]
+      },
+      {
+        "name": "rifle_fire",
+        "duration": 0.3333333432674408,
+        "fps": 30,
+        "splits": [
+          {
+            "name": "rifle_fire",
+            "from": 0,
+            "to": 0.3333333432674408,
+            "wrapMode": 2
+          }
+        ]
+      },
+      {
+        "name": "rifle_down",
+        "duration": 0.3333333432674408,
+        "fps": 30,
+        "splits": [
+          {
+            "name": "rifle_down",
+            "from": 0,
+            "to": 0.3333333432674408,
+            "wrapMode": 2
+          }
+        ]
+      },
+      {
+        "name": "rifle_exhibition",
+        "duration": 20,
+        "fps": 30,
+        "splits": [
+          {
+            "name": "rifle_exhibition",
+            "from": 0,
+            "to": 20,
+            "wrapMode": 2
+          }
+        ]
+      },
+      {
+        "name": "rifle_toidle",
+        "duration": 0.5,
+        "fps": 30,
+        "splits": [
+          {
+            "name": "rifle_toidle",
+            "from": 0,
+            "to": 0.5,
+            "wrapMode": 2
+          }
+        ]
+      },
+      {
+        "name": "rifle_standby",
+        "duration": 0.3333333432674408,
+        "fps": 30,
+        "splits": [
+          {
+            "name": "rifle_standby",
+            "from": 0,
+            "to": 0.3333333432674408,
+            "wrapMode": 2
+          }
+        ]
+      },
+      {
+        "name": "rifle_ready",
+        "duration": 0.5,
+        "fps": 30,
+        "splits": [
+          {
+            "name": "rifle_ready",
+            "from": 0,
+            "to": 0.5,
+            "wrapMode": 2
+          }
+        ]
+      },
+      {
+        "name": "rifle_fire_ui",
+        "duration": 0.3333333432674408,
+        "fps": 30,
+        "splits": [
+          {
+            "name": "rifle_fire_ui",
+            "from": 0,
+            "to": 0.3333333432674408,
+            "wrapMode": 2
+          }
+        ]
+      }
+    ],
+    "redirect": "ec1581a8-3135-4a90-a1ee-804cd66f851d@4e9b4",
+    "assetFinder": {
+      "meshes": [
+        "ec1581a8-3135-4a90-a1ee-804cd66f851d@acfc4"
+      ],
+      "skeletons": [
+        "ec1581a8-3135-4a90-a1ee-804cd66f851d@438fe"
+      ],
+      "textures": [
+        "ec1581a8-3135-4a90-a1ee-804cd66f851d@7550a"
+      ],
+      "materials": [
+        "ec1581a8-3135-4a90-a1ee-804cd66f851d@0fdac"
+      ],
+      "scenes": [
+        "ec1581a8-3135-4a90-a1ee-804cd66f851d@4e9b4"
+      ]
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "ver": "4.0.1",
+  "importer": "typescript",
+  "imported": true,
+  "uuid": "03f6ccfb-a474-4547-ab4d-3313faeb7989",
+  "files": [
+    ".js",
+    ".trans"
+  ],
+  "subMetas": {},
+  "userData": {
+    "importAsPlugin": false,
+    "moduleId": "project:///assets/Scripts/Game/UI_Controllers/ResLoading_Ctrl.js",
+    "importerSettings": 0
+  }
+}

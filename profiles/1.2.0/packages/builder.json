@@ -1,0 +1,15 @@
+{
+  "version": {
+    "builder": "1.2.3"
+  },
+  "common": {
+    "scenes": [
+      {
+        "url": "db://assets/Scenes/Game.scene",
+        "uuid": "34bd7db4-e188-4cc1-b22c-924c663fe893"
+      }
+    ],
+    "startScene": "34bd7db4-e188-4cc1-b22c-924c663fe893"
+  },
+  "__version__": "1.2.4"
+}
