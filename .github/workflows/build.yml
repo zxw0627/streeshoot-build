@@ -33,7 +33,16 @@ jobs:
           Write-Host "Creator path: $($creator.FullName)"
           Write-Host "Project path: $env:GITHUB_WORKSPACE"
           & $creator.FullName --project $env:GITHUB_WORKSPACE --build "platform=web-mobile" 2>&1 | Out-Host
-          Write-Host "Build finished. Exit code: $LASTEXITCODE"
+          $exitCode = $LASTEXITCODE
+          Write-Host "Creator exit code: $exitCode"
+          # Cocos Creator 构建成功后仍可能返回非零退出码(编辑器进程行为),以产物存在与否为准
+          if (Test-Path "$env:GITHUB_WORKSPACE\build\web-mobile") {
+            Write-Host "BUILD OUTPUT EXISTS - treating as success regardless of exit code"
+            exit 0
+          } else {
+            Write-Host "NO BUILD OUTPUT - real failure"
+            exit 1
+          }
 
       - name: List build output
         shell: pwsh
